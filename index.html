@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Möbelhaus Gehweg</title><meta name="description" content="Was Berlin auf die Straße stellt: zwölf Gegenstände aus über 20.000 Müllmeldungen.">
+<style>
+:root{--bg:#26282b;--slab:#303338;--line:#4a4e55;--ink:#f5f3ec;--mut:#c0c2c4;--tag:#ffd43b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Helvetica Neue",Arial,sans-serif}
+main,header{max-width:1180px;margin:auto;padding:0 24px}header{padding-top:48px}
+h1{font-size:clamp(44px,9vw,112px);line-height:.92;letter-spacing:-.045em;margin:0 0 24px;font-weight:900}
+.lead{font-size:21px;max-width:41em;margin:0 0 30px}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}button{font:inherit;color:var(--ink);background:none;border:1.5px solid #8b9098;border-radius:4px;padding:9px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--tag);color:#1d1e20;border-color:var(--tag);font-weight:700}button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#s{margin:26px 0 30px;min-height:118px}#s h2{font-size:30px}#s p{margin:4px 0;max-width:44em}#s ul{display:block;margin-top:8px}#s li{background:none;display:block;padding:3px 0}#s small{color:var(--mut);font-size:16px}
+.v{margin-top:12px;font-size:15px;display:grid;grid-template-columns:auto 1fr 2.2em;gap:5px 10px;align-items:center}.v i{display:block;height:9px;border-radius:0 4px 4px 0;min-width:2px;background:#9a9ea5}.v i.h{background:var(--tag)}.v b{font-variant-numeric:tabular-nums;text-align:right}
+.e{outline:3px solid var(--tag);outline-offset:-3px}a{color:var(--tag)}@media(prefers-reduced-motion:no-preference){.v i{transition:width .3s}}
+ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px}
+li{background:var(--slab);padding:18px 20px 20px;display:flex;flex-direction:column}
+li svg{width:100%;height:150px;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+h2{font-size:23px;margin:0 0 3px;letter-spacing:-.02em}li p{margin:0 0 16px;color:var(--mut);font-size:16px;flex:1}
+.n{align-self:flex-start;background:var(--tag);color:#1d1e20;padding:5px 11px;font-weight:800;font-size:25px;line-height:1.15;font-variant-numeric:tabular-nums}.n small{font-size:14px;font-weight:500}
+.r{font-size:15px;color:var(--mut);margin-top:10px}
+section{max-width:44em;margin:52px 0 70px}details{margin-top:20px}table{border-collapse:collapse;margin-top:12px;font-size:15px}td,th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}.o{overflow-x:auto}
+</style></head><body><header><h1>Möbelhaus Gehweg</h1>
+<p class="lead">Unser Sortiment steht draußen. Jeder Artikel stammt aus echten Müllmeldungen an die Berliner Ordnungsämter. Wähle eine Filiale und sieh, was dort besonders oft herumsteht.</p>
+<div class="f" role="group" aria-label="Filiale wählen"></div><div id="s" aria-live="polite"></div></header>
+<main><ul id="g"></ul><section><h2>Was die Zahlen sagen und was nicht</h2>
+<p>Gezählt sind Meldungen, in deren Betreff oder Text der Gegenstand vorkommt, nicht einzelne Möbelstücke. Eine Meldung kann mehrere Artikel nennen, und derselbe Haufen kann mehrfach gemeldet sein. In <span id="o"></span> Meldungen kommt keiner der zwölf Artikel vor.</p>
+<p>Die Zahlen zeigen, was gemeldet wird. Wo mehr oder genauer gemeldet wird, stehen auch mehr Artikel im Katalog.</p>
+<p>Der Datensatz enthält nur aktuell veröffentlichte Meldungen. Sieben Bezirke haben darin zusammen nur <span id="rest"></span> Müllmeldungen. Das heißt nicht, dass es dort sauberer ist. Deshalb haben sie keine eigene Filiale.</p>
+<details><summary>Alle Zahlen als Tabelle</summary><div class="o" tabindex="0" role="region" aria-label="Zahlentabelle"><table id="t"></table></div></details>
+<p>Daten: <a href="https://daten.berlin.de/datensaetze/ordnungsamt-online">Ordnungsamt-Online</a>, Landesamt für Bürger- und Ordnungsangelegenheiten, <a href="https://www.govdata.de/dl-de/by-2-0">Datenlizenz Deutschland, Namensnennung, Version 2.0</a>, abgerufen am <span id="ab"></span>, gefiltert und ausgezählt. Texte und Zeichnungen: CC BY 4.0. Code: MIT. Erstellt mit Hilfe von KI (Claude).</p></section></main>
+<script>
+const X={"items": [{"k": "matratze", "n": "Matratze", "d": "Zustand: erlebt. Lehnt gern an Hauswänden.", "all": 1485, "b": [373, 349, 197, 267, 263]}, {"k": "wagen", "n": "Einkaufswagen", "d": "Pfand bitte selbst abholen.", "all": 1131, "b": [457, 132, 195, 152, 164]}, {"k": "sofa", "n": "Sofa", "d": "Platz für drei, Aussicht auf die Straße.", "all": 751, "b": [193, 198, 93, 143, 103]}, {"k": "schrank", "n": "Schrank", "d": "Oft schon zerlegt. Aufbauanleitung fehlt.", "all": 722, "b": [247, 158, 93, 125, 77]}, {"k": "stuhl", "n": "Stuhl", "d": "Vom Bürostuhl bis zum Küchenstuhl. Selten ein ganzer Satz.", "all": 718, "b": [271, 134, 106, 113, 82]}, {"k": "reifen", "n": "Autoreifen", "d": "Gern im Viererpack, nie mit Auto.", "all": 523, "b": [136, 32, 172, 76, 82]}, {"k": "kuehl", "n": "Kühlschrank", "d": "Kühlt nur noch im Januar.", "all": 509, "b": [140, 96, 117, 75, 66]}, {"k": "wasch", "n": "Waschmaschine", "d": "Letzter Waschgang: unbekannt.", "all": 293, "b": [73, 36, 61, 30, 80]}, {"k": "teppich", "n": "Teppich", "d": "Vom Wetter imprägniert.", "all": 249, "b": [75, 53, 47, 30, 36]}, {"k": "kinder", "n": "Kinderwagen", "d": "Das Kind kann inzwischen laufen.", "all": 174, "b": [60, 35, 28, 25, 21]}, {"k": "tv", "n": "Fernseher", "d": "Zeigt rund um die Uhr dasselbe: nichts.", "all": 154, "b": [47, 40, 39, 9, 13]}, {"k": "koffer", "n": "Koffer", "d": "Endstation Gehweg.", "all": 125, "b": [35, 33, 17, 16, 18]}], "D": ["Mitte", "Friedrichshain-Kreuzberg", "Neukölln", "Pankow", "Tempelhof-Schöneberg"], "tot": 20037, "bt": [5127, 4497, 3644, 3209, 3070], "rest": 490, "ohne": 13711, "abruf": "25.12.2026", "b": [{"k": "wagen", "art": "viel"}, {"k": "reifen", "art": "wenig"}, {"k": "reifen", "art": "viel"}, null, {"k": "wasch", "art": "viel"}]};
+const S={
+matratze:'<g transform="rotate(-14 100 70)"><rect x="66" y="8" width="66" height="122" rx="9"/><path d="M132 16l12 6v104l-12 0M78 30h1M99 30h1M120 30h1M78 56h1M99 56h1M120 56h1M78 82h1M99 82h1M120 82h1M78 108h1M99 108h1M120 108h1"/></g><path d="M34 136h140"/>',
+wagen:'<path d="M42 26h18l20 70h72M65 42h98l-14 44H77M88 42l6 44M112 42v44M138 42l-7 44M71 64h85M80 96l-8 16h82"/><circle cx="84" cy="124" r="9"/><circle cx="144" cy="124" r="9"/>',
+sofa:'<path d="M48 66V42q0-14 14-14h76q14 0 14 14v24M100 28v52M48 80h104M30 72q0-12 11-12t11 12v20h96V72q0-12 11-12t11 12v46H30zM42 118v12M158 118v12M118 46l10 8-9 7"/>',
+stuhl:'<path d="M74 14h50l-4 56H78zM68 72h64v14H68zM100 86v26M100 112l-32 14M100 112l32 14M100 112v18"/><circle cx="66" cy="131" r="5"/><circle cx="134" cy="131" r="5"/><circle cx="100" cy="135" r="5"/>',
+kuehl:'<path d="M64 10h60v122H64zM64 52h60M74 24v16M74 64v26M124 10l32 12v116l-32-6M74 132v6M116 132v6"/>',
+schrank:'<path d="M52 14h76v118H52zM90 14v118M84 68v12M128 14l34 18v112l-34-12M138 82v10M58 132v7"/>',
+reifen:'<circle cx="80" cy="82" r="50"/><circle cx="80" cy="82" r="25"/><path d="M80 32v9M80 123v9M30 82h9M121 82h9M45 47l6 6M109 111l6 6M115 47l-6 6M45 117l6-6M108 40q56-6 56 44 0 46-52 47"/>',
+wasch:'<rect x="54" y="12" width="92" height="122" rx="4"/><path d="M54 38h92M66 25h22"/><circle cx="130" cy="25" r="5"/><circle cx="100" cy="86" r="32"/><circle cx="100" cy="86" r="23"/><path d="M80 92q10-9 20 0t20 0"/>',
+teppich:'<ellipse cx="46" cy="88" rx="18" ry="28"/><path d="M46 60h104q20 4 20 28t-20 28H46M46 74q10 2 10 14t-10 12q-7-2-7-11t7-6M88 60q14 28 0 56M112 60q14 28 0 56M170 92l12 3M168 102l12 4M162 112l11 5"/>',
+kinder:'<path d="M48 62h104q0 42-52 42T48 62zM100 62V16q48 2 52 46M100 62l36-32M48 62L30 34H18M74 100l-10 14M126 100l10 14"/><circle cx="62" cy="124" r="13"/><circle cx="138" cy="124" r="13"/>',
+koffer:'<rect x="46" y="44" width="108" height="80" rx="8"/><path d="M80 44V26h40v18M66 44v80M134 44v80M60 124v8M140 124v8M90 74l20 20M110 74l-20 20"/>',
+tv:'<rect x="36" y="34" width="128" height="92" rx="8"/><rect x="48" y="46" width="84" height="68" rx="10"/><circle cx="148" cy="58" r="5"/><circle cx="148" cy="76" r="5"/><path d="M100 34L76 8M100 34l22-24M60 126v9M140 126v9M84 62l14 16-10 8 14 16"/>'};
+const nf=n=>n.toLocaleString('de-DE'),f=document.querySelector('.f'),g=document.getElementById('g');
+['Ganz Berlin',...X.D].forEach((d,i)=>{const b=document.createElement('button');b.type='button';b.textContent=d;b.onclick=()=>show(i);f.append(b)});
+const pm=(n,d)=>Math.round(n/d*1000),art=k=>X.items.find(x=>x.k==k);
+const rest=(x,i)=>pm(x.all-x.b[i],X.tot-X.bt[i]);
+function satz(i){const s=X.b[i];if(!s)return 'Ein ausgewogenes Sortiment ohne klare Spezialität.';const x=art(s.k),h=pm(x.b[i],X.bt[i]),r=rest(x,i);
+return (s.art=='viel'?'Spezialität des Hauses: ':'Hier fast ausverkauft: ')+`<strong>${x.n}</strong>. ${h} von 1.000 Müllmeldungen nennen den Artikel, im übrigen Berlin sind es ${r}.`}
+function show(i){[...f.children].forEach((b,j)=>b.setAttribute('aria-pressed',i==j));const v=x=>i?x.b[i-1]:x.all,T=i?X.bt[i-1]:X.tot;
+document.getElementById('s').innerHTML=i?`<h2>Filiale ${X.D[i-1]}</h2><p>${satz(i-1)}</p><p><small>${nf(T)} Müllmeldungen im Datensatz</small></p>`
+:`<h2>Jede Filiale hat ihre Eigenheit</h2><ul>${X.D.map((d,j)=>{const s=X.b[j];return `<li><strong>${d}:</strong> ${s?(s.art=='viel'?'besonders viele Meldungen zu ':'kaum Meldungen zu ')+M[s.k]:'von allem etwas'}</li>`}).join('')}</ul><p><small>${nf(T)} Müllmeldungen im Datensatz</small></p>`;
+const mx=Math.max(...X.items.flatMap(x=>i?[pm(v(x),T),rest(x,i-1)]:[0]));
+g.innerHTML=[...X.items].sort((a,b)=>v(b)-v(a)).map(x=>{const h=pm(v(x),T);let c=`<div class="r">${h} von 1.000 Müllmeldungen</div>`;
+if(i){const r=rest(x,i-1);c=`<div class="v"><span>Hier</span><i class="h" style="width:${h/mx*100}%"></i><b>${h}</b><span>Übriges Berlin</span><i style="width:${r/mx*100}%"></i><b>${r}</b></div><div class="r">je 1.000 Müllmeldungen</div>`}
+return `<li${i&&X.b[i-1]&&X.b[i-1].k==x.k?' class="e"':''}><svg viewBox="0 0 200 145" aria-hidden="true">${S[x.k]}</svg><h2>${x.n}</h2><p>${x.d}</p><div class="n">${nf(v(x))} <small>${v(x)==1?'Meldung':'Meldungen'}</small></div>${c}</li>`}).join('')}
+const M={wagen:'Einkaufswagen',reifen:'Autoreifen',wasch:'Waschmaschinen',matratze:'Matratzen',sofa:'Sofas',stuhl:'Stühlen',kuehl:'Kühlschränken',schrank:'Schränken',teppich:'Teppichen',kinder:'Kinderwagen',koffer:'Koffern',tv:'Fernsehern'};
+document.getElementById('o').textContent=nf(X.ohne)+' von '+nf(X.tot);document.getElementById('ab').textContent=X.abruf;
+show(0);document.getElementById('rest').textContent=nf(X.rest);
+document.getElementById('t').innerHTML='<tr><th scope="col">Artikel</th><th scope="col">Berlin</th>'+X.D.map(d=>`<th scope="col">${d}</th>`).join('')+'</tr>'+X.items.map(x=>`<tr><th scope="row">${x.n}</th><td>${nf(x.all)}</td>${x.b.map(n=>`<td>${nf(n)}</td>`).join('')}</tr>`).join('');
+</script></body></html>
